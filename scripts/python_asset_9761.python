@@ -1,0 +1,97 @@
+import socket
+import sys
+import threading
+import logging
+from typing import Dict, Callable, Optional
+
+# Настройка логирования
+logging.basicConfig(
+    level=logging.INFO,
+    format="[%(asctime)s] [%(levelname)s] %(message)s"
+)
+
+class SimpleServer:
+    def __init__(self, host: str = "127.0.0.1", port: int = 8888):
+        self.host = host
+        self.port = port
+        self.is_running = False
+        self.server_socket: Optional[socket.socket] = None
+        self.clients = []
+
+    def handle_client(self, client_socket: socket.socket, address):
+        logging.info(f"Подключен клиент: {address}")
+        try:
+            while self.is_running:
+                data = client_socket.recv(1024)
+                if not data:
+                    break
+                logging.info(f"Получено от {address}: {data.decode('utf-8', errors='ignore').strip()}")
+                client_socket.sendall(data)
+        except Exception as e:
+            logging.error(f"Ошибка при обработке клиента {address}: {e}")
+        finally:
+            client_socket.close()
+            logging.info(f"Отключен клиент: {address}")
+
+    def accept_connections(self):
+        while self.is_running and self.server_socket:
+            try:
+                client_socket, address = self.server_socket.accept()
+                self.clients.append(client_socket)
+                client_thread = threading.Thread(
+                    target=self.handle_client, 
+                    args=(client_socket, address),
+                    daemon=True
+                )
+                client_thread.start()
+            except socket.timeout:
+                continue
+            except Exception as e:
+                if self.is_running:
+                    logging.error(f"Ошибка при принятии соединения: {e}")
+                break
+
+    def start(self):
+        self.is_running = True
+        try:
+            self.server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            self.server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            self.server_socket.bind((self.host, self.port))
+            self.server_socket.listen(5)
+            self.server_socket.settimeout(1.0)
+            logging.info(f"Сервер запущен на {self.host}:{self.port}")
+
+            accept_thread = threading.Thread(target=self.accept_connections, daemon=True)
+            accept_thread.start()
+
+            while self.is_running:
+                command_line = input()
+                if not command_line:
+                    continue
+                if command_line.strip().lower() == "stop":
+                    logging.info("Получена команда остановки сервера...")
+                    break
+        except Exception as e:
+            logging.error(f"Критическая ошибка сервера: {e}")
+        finally:
+            self.stop()
+
+    def stop(self):
+        self.is_running = False
+        if self.server_socket:
+            try:
+                self.server_socket.close()
+            except Exception as e:
+                logging.error(f"Ошибка при закрытии сокета сервера: {e}")
+            self.server_socket = None
+        logging.info("Сервер остановлен.")
+
+if __name__ == "__main__":
+    server = SimpleServer()
+    try:
+        server.start()
+    except KeyboardInterrupt:
+        print("\n")
+        logging.info("Сервер прерван пользователем.")
+        server.stop()
+        sys.exit(0)
