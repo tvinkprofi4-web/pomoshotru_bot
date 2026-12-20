@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Jingle Bells Sync</title>
+<style>
+body { background: #111; color: #fff; font-family: monospace; text-align: center; padding-top: 50px; }
+#lyrics { font-size: 24px; margin-top: 20px; line-height: 1.6; }
+.highlight { color: #00ffcc; text-shadow: 0 0 10px #00ffcc; }
+</style>
+</head>
+<body>
+
+<h1>Jingle Bells Sync</h1>
+<audio id="audio" controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<div id="lyrics">Нажмите Play...</div>
+
+<script>
+const audio = document.getElementById('audio');
+const lyricsElement = document.getElementById('lyrics');
+
+// Массив таймингов (секунды) и строк текста
+const timeline = [
+    { time: 0.0, text: "Jingle bells, jingle bells," },
+    { time: 2.5, text: "Jingle all the way!" },
+    { time: 5.0, text: "Oh, what fun it is to ride" },
+    { time: 7.5, text: "In a one-horse open sleigh, hey!" },
+    { time: 10.0, text: "Jingle bells, jingle bells," },
+    { time: 12.5, text: "Jingle all the way!" },
+    { time: 15.0, text: "Oh, what fun it is to ride" },
+    { time: 17.5, text: "In a one-horse open sleigh!" }
+];
+
+audio.addEventListener('timeupdate', () => {
+    const currentTime = audio.currentTime;
+    let currentLine = "";
+
+    for (let i = timeline.length - 1; i >= 0; i--) {
+        if (currentTime >= timeline[i].time) {
+            currentLine = timeline[i].text;
+            break;
+        }
+    }
+
+    lyricsElement.textContent = currentLine;
+    if (currentLine) {
+        lyricsElement.classList.add('highlight');
+    } else {
+        lyricsElement.classList.remove('highlight');
+    }
+});
+</script>
+
+</body>
+</html>
