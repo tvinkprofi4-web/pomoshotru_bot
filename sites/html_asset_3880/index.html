@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jingle Bells Karaoke</title>
+<style>
+body {
+    background-color: #0d0d0d;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    padding-top: 100px;
+}
+#lyrics {
+    font-size: 28px;
+    margin-top: 30px;
+    min-height: 80px;
+    text-shadow: 0 0 10px #ff0055;
+}
+button {
+    background-color: #ff0055;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+}
+button:hover {
+    background-color: #ff3377;
+}
+</style>
+</head>
+<body>
+
+<h1>Jingle Bells Sync</h1>
+<audio id="audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<div id="lyrics">Нажмите кнопку для воспроизведения</div>
+<br>
+<button onclick="playMusic()">Воспроизвести</button>
+
+<script>
+const audio = document.getElementById('audio');
+const lyricsElement = document.getElementById('lyrics');
+
+const timeline = [
+    { time: 0.0, text: "..." },
+    { time: 3.0, text: "Jingle bells, jingle bells," },
+    { time: 6.0, text: "Jingle all the way!" },
+    { time: 9.0, text: "Oh, what fun it is to ride" },
+    { time: 12.0, text: "In a one-horse open sleigh, hey!" },
+    { time: 15.0, text: "Jingle bells, jingle bells," },
+    { time: 18.0, text: "Jingle all the way!" },
+    { time: 21.0, text: "Oh, what fun it is to ride" },
+    { time: 24.0, text: "In a one-horse open sleigh!" }
+];
+
+function playMusic() {
+    audio.play().catch(e => console.log("Ошибка воспроизведения:", e));
+}
+
+audio.addEventListener('timeupdate', () => {
+    const currentTime = audio.currentTime;
+    let currentText = "...";
+
+    for (let i = 0; i < timeline.length; i++) {
+        if (currentTime >= timeline[i].time) {
+            currentText = timeline[i].text;
+        }
+    }
+    lyricsElement.textContent = currentText;
+});
+</script>
+
+</body>
+</html>
