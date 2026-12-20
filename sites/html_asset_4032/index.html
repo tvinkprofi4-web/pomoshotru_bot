@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jingle Bells: Клим Edition (Полный вариант)</title>
+<style>
+body {
+background-color: #0c0c0e;
+color: #00ffcc;
+font-family: 'Courier New', Courier, monospace;
+text-align: center;
+padding-top: 50px;
+margin: 0;
+}
+h1 {
+color: #ff0055;
+text-shadow: 0 0 10px #ff0055;
+}
+#lyrics {
+font-size: 22px;
+margin-top: 30px;
+min-height: 140px;
+max-width: 800px;
+margin-left: auto;
+margin-right: auto;
+padding: 20px;
+background: #16161a;
+border: 2px solid #00ffcc;
+border-radius: 10px;
+box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+line-height: 1.5;
+white-space: pre-line;
+}
+button {
+background-color: #ff0055;
+color: white;
+border: none;
+padding: 15px 35px;
+font-size: 20px;
+cursor: pointer;
+border-radius: 8px;
+font-weight: bold;
+box-shadow: 0 0 10px #ff0055;
+transition: 0.2s;
+}
+button:hover {
+background-color: #ff3377;
+box-shadow: 0 0 20px #ff3377;
+}
+audio {
+margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Jingle Bells: Пожар у Клима 🔥</h1>
+<button onclick="startShow()">Включить угар 🎧</button>
+<br>
+<div id="lyrics">Нажмите «Включить угар 🎧» для старта...</div>
+<audio id="audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+const audio = document.getElementById('audio');
+const lyricsBox = document.getElementById('lyrics');
+
+const timeline = [
+  { time: 0.0, text: "Музыка играет, погнали..." },
+  { time: 3.0, text: "Куплет 1:\n«Тише, тише, тише, слышишь вот там крик?»\nТам, кажется, климина мать горит." },
+  { time: 8.0, text: "А еще прислушайся, там где-то еще крик?\nПравильно, это у Клима пахан горит." },
+  { time: 14.0, text: "Припев:\n«Динь-динь Дон, дидинь Дон едет укладчик бетона,\nкоторый заделает ее по уши и по ноги» (1/2)" },
+  { time: 19.0, text: "Припев (повтор):\n«Динь-динь Дон, дидинь Дон едет укладчик бетона,\nкоторый заделает ее по уши и по ноги» (2/2)" },
+  { time: 24.0, text: "Куплет 2:\n«Слышно вот там звон, звон пожарных машин,\nно Клима сынка корзинка, хочет потушить сам...»" },
+  { time: 30.0, text: "...но его жировые складки не дают устранить неполадку.\nИ поэтому он поехал в бургер Кинг!" },
+  { time: 36.0, text: "Припев:\n«Динь-динь Дон, дидинь Дон едет укладчик бетона,\nкоторый заделает ее по уши и по ноги» (1/2)" },
+  { time: 41.0, text: "Припев (повтор):\n«Динь-динь Дон, дидинь Дон едет укладчик бетона,\nкоторый заделает ее по уши и по ноги» (2/2)" },
+  { time: 46.0, text: "Куплет 3:\nОн стоит у кассы, слюна течет рекой,\nДвенадцать вопперов в топку — и никакой!" },
+  { time: 52.0, text: "Забыл про батю с матью, забыл про этот дым,\nГлавное — в себя закинуть этот сочный жир и дым!" },
+  { time: 58.0, text: "Пожарные тушат пламя, а Клим тушит свой жор!" },
+  { time: 62.0, text: "Припев:\n«Динь-динь Дон, дидинь Дон едет укладчик бетона,\nкоторый заделает ее по уши и по ноги» (1/2)" },
+  { time: 67.0, text: "Припев (повтор):\n«Динь-динь Дон, дидинь Дон едет укладчик бетона,\nкоторый заделает ее по уши и по ноги» (2/2)" },
+  { time: 72.0, text: "КОНЕЦ 🎤🔥" }
+];
+
+function startShow() {
+  audio.play().catch(e => console.log("Браузер заблокировал автоплей:", e));
+}
+
+audio.addEventListener('timeupdate', () => {
+  const currentTime = audio.currentTime;
+  let currentText = "";
+
+  for (let i = 0; i < timeline.length; i++) {
+    if (currentTime >= timeline[i].time) {
+      currentText = timeline[i].text;
+    }
+  }
+  
+  if (currentText) {
+    lyricsBox.innerText = currentText;
+  }
+});
+</script>
+
+</body>
+</html>
